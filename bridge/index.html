@@ -1,0 +1,44 @@
+<!doctype html><html lang=fr><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Nexus Bridge</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:980px;padding:4vw;background:#0c1019;color:#edf3ff;font:16px/1.55 system-ui}header,aside,section{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}header{padding-bottom:22px;border-bottom:1px solid #293143}strong{font-size:21px}i{font-style:normal;color:#67ecd3}article,main{border:1px solid #293143;border-radius:18px;padding:24px;background:#151c29}article{flex:1;min-width:155px}main{margin:24px 0}b{display:block;font-size:30px}p,article,small{color:#b1bfd4}b,h2{color:white}button,input,a{font:inherit;color:inherit;padding:10px 14px;border:1px solid #435069;border-radius:10px;background:#202c40}button,a{cursor:pointer}a{background:#68ead3;color:#0a2021;text-decoration:none;font-weight:700}button:hover{border-color:#68ead3}input{max-width:100%}li{overflow-wrap:anywhere;padding:6px}h2{margin:0}video{max-width:100%;max-height:260px;border-radius:14px}li button{margin-left:10px}#status{color:#6debd5}
+</style>
+<header><strong><i>◈</i> Nexus Bridge</strong><span id=status>Connexion…</span><button id=stop>Déconnecter</button></header>
+<h1>Mon VPS</h1>
+<section><article>Charge sur 1 min<b id=cpu>—</b></article><article>Mémoire utilisée<b id=ram>—</b></article><article>Disque système<b id=disk>—</b></article></section>
+<main><small>STUDIO · BROUILLON LOCAL</small><h2>Une vidéo par jour</h2>
+<p>Sélectionne tes vidéos dans l’ordre de diffusion. Elles restent sur ton PC. La liste disparaît à la fermeture de la page.</p>
+<aside><input type=file multiple accept="video/*" id=files aria-label="Vidéos"><label>Début <input type=datetime-local id=start></label></aside>
+<p id=zone></p><ol id=list></ol><video id=player controls hidden></video>
+<p>Pour chaque vidéo, ouvre TikTok, importe le fichier et confirme la date si la programmation est disponible. Ce test ne publie rien.</p>
+<aside><button id=save>Exporter le planning CSV</button><a target=_blank rel=noopener href="https://www.tiktok.com/upload">Ouvrir TikTok ↗</a></aside></main>
+<small>Session privée par tunnel SSH · Arrêt du serveur après 60 minutes maximum</small>
+<script>
+const el=id=>document.getElementById(id),headers={Authorization:'Bearer '+location.hash.slice(1)};
+history.replaceState(null,'','/');
+let timer, url, rows=[];
+async function refresh(){
+try{const r=await fetch('/metrics',{headers,signal:AbortSignal.timeout(5000)});if(!r.ok)throw Error();
+const m=await r.json();el('cpu').textContent=m.cpu+' / '+m.cores;for(const k of ['ram','disk'])el(k).textContent=m[k]+' %';
+el('status').textContent='● Connecté · '+Math.ceil(m.left/60)+' min restantes';
+}catch{el('status').textContent='Hors ligne ou session expirée';for(const k of ['cpu','ram','disk'])el(k).textContent='—'}}
+timer=setInterval(refresh,10000);refresh();
+el('stop').onclick=async()=>{try{const r=await fetch('/stop',{method:'POST',headers});if(!r.ok)throw Error();clearInterval(timer);document.body.textContent='Session terminée. Tu peux fermer cet onglet.'}catch{alert('Arrêt non confirmé. Vérifie la console SSH.')}};
+const local=d=>new Date(+d-d.getTimezoneOffset()*60000).toISOString().slice(0,16);
+el('start').value=local(new Date(Date.now()+3600000));
+el('zone').textContent='Heure du PC · '+Intl.DateTimeFormat().resolvedOptions().timeZone;
+function render(){
+el('list').replaceChildren();rows=[];el('save').disabled=true;
+if(!el('start').value)return;
+const first=new Date(el('start').value);
+if(first<=new Date()){el('list').textContent='Choisis une date future.';return}
+Array.from(el('files').files).forEach((f,i)=>{
+const d=new Date(first);d.setDate(d.getDate()+i);
+const li=document.createElement('li'), btn=document.createElement('button');
+li.textContent=d.toLocaleString('fr-FR')+' · '+f.name;
+btn.textContent='Aperçu';btn.onclick=()=>{if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(f);el('player').src=url;el('player').hidden=false};
+li.append(btn);el('list').append(li);rows.push([local(d),d.toISOString(),f.name])});
+el('save').disabled=!rows.length}
+el('files').onchange=el('start').onchange=render;render();
+el('save').onclick=()=>{const csv=['Date locale;UTC;Vidéo',...rows.map(([d,u,n])=>d+';'+u+';"'+n.replace(/^[=+@\-\s]/,"'"+'$&').replaceAll('"','""')+'"')].join('\r\n');
+const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\uFEFF',csv],{type:'text/csv'}));a.download='planning.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
+</script></html>

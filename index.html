@@ -56,16 +56,32 @@ if(parts&&window.top===window.self){
  const api=origin+parts[3]+'/'
  const call=(path,opt={})=>fetch(api+path,{...opt,redirect:'error',credentials:'omit',cache:'no-store'})
  const message=document.getElementById('msg')
- message.textContent='Connexion à ton VPS…'
- call('links').then(async r=>{
-  if(!r.ok)throw Error()
-  const data=await r.json()
-  if(!Array.isArray(data.links))throw Error()
-  gate.hidden=true
-  document.querySelector('main').hidden=false
-  showLinks(data.links)
- }).catch(()=>message.textContent='Connexion impossible. Vérifie le lien privé avec clipgo-lien sur ton VPS. Le tunnel peut avoir changé.')
-
+ async function connectVPS(){
+  let reason='Le navigateur n’arrive pas à joindre le tunnel Cloudflare.'
+  for(let i=1;i<=7;i++){
+   message.textContent='Connexion au VPS… '+i+' / 7'
+   try{
+    const r=await call('links',{signal:AbortSignal.timeout(7500)})
+    if(r.status===404||r.status===403){reason='Ce lien est refusé ou a expiré (HTTP '+r.status+').';break}
+    if(r.ok){
+      const data=await r.json()
+      if(Array.isArray(data.links)){
+        showLinks(data.links)
+        gate.hidden=true
+        document.querySelector('main').hidden=false
+        return
+      }
+      reason='Le tunnel ne renvoie pas la réponse ClipGo attendue.'
+    }else reason='Le tunnel a répondu HTTP '+r.status+'.'
+   }catch(e){if(e.name==='TimeoutError')reason='Le serveur ne répond pas à temps.'}
+   if(i<7)await new Promise(resolve=>setTimeout(resolve,2500))
+  }
+  message.textContent=reason+' Vérifie le lien avec clipgo-lien. Si le test du VPS réussit, utilise le lien direct de secours affiché dans Termius.'
+  const btn=document.createElement('button')
+  btn.className='go';btn.textContent='Réessayer'
+  btn.onclick=()=>{btn.remove();connectVPS()}
+  gate.append(btn)
+ }
 const $=s=>document.querySelector(s),out=$('output'),file=$('a[download]'),input=$('input'),go=$('.go')
 let format='mp4',readyKey=null
 const publish=$('#publish'),links=$('#links')
@@ -149,5 +165,6 @@ if(data.state==='error')break
 }
 }catch(err){out.value=err.message&&!(err instanceof TypeError)?err.message:'Connexion au serveur perdue. Vérifie le tunnel Cloudflare avec clipgo-lien.'}finally{busy(false)}
 }
+connectVPS()
 }}
 </script></html>

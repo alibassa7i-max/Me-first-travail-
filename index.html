@@ -1,0 +1,153 @@
+<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>ClipGo · YouTube, TikTok et Vidmoly</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#fffaf0;color:#1b2028;font:16px Arial,sans-serif}header,footer{display:flex;align-items:center;justify-content:space-between;padding:22px 6%;gap:14px}header{border-bottom:2px solid;background:#fffdf7}b{display:flex;align-items:center;gap:10px;font-size:28px;letter-spacing:-1.7px;font-weight:1000}button,input,select,a{font:inherit;color:inherit}button,select,a{cursor:pointer;font-weight:bold}button,a{background:none;border:none}[hidden]{display:none!important}main{text-align:center;padding:clamp(36px,8vh,98px) 16px 65px;background:radial-gradient(#251e1416 1px,transparent 1px) center/20px 20px;min-height:78vh}h1{font-size:clamp(43px,6.4vw,86px);letter-spacing:-.073em;line-height:1;margin:15px 0 18px;font-weight:1000}em{color:#e54331;font-style:normal}p{line-height:1.55;margin:0 auto 30px;color:#514d48}form,dialog{background:white;border:2px solid;border-radius:22px;padding:26px;max-width:684px;margin:auto;box-shadow:6px 6px #1b2028;text-align:left}label{font-size:14px;font-weight:bold;display:block;margin-bottom:10px}.row,.field{display:flex;gap:12px;align-items:center}.field{border:2px solid;border-radius:12px;padding:9px 10px 9px 16px;margin-bottom:16px}.field:focus-within{outline:3px solid #ffcf4a}input{width:0;flex:1;border:none;outline:0}#paste{background:#f0eee9;border-radius:7px;padding:11px;font-size:14px}select,.go,a{border:2px solid #1b2028;border-radius:12px;padding:16px;background:white}select{width:36%}.go,a{background:#ffcf47;flex:1;box-shadow:2px 3px #1b2028;text-align:center;text-decoration:none}.go:hover,a:hover{background:#ffdd77}.go:disabled{opacity:.65}small{display:block;margin-top:28px;color:#625c56;line-height:1.5}output{display:block;overflow-wrap:anywhere;line-height:1.5}output:not(:empty),a{margin-top:19px}a:not([hidden]){display:block}footer{border-top:1px solid #dcd6ca;font-size:13px;color:#605951}dialog{width:90%;max-width:440px;line-height:1.6}dialog::backdrop{background:#1b202855}svg{vertical-align:middle}h2{margin-top:0}
+@media(max-width:560px){header{padding:16px}form{padding:17px}.row{flex-direction:column}select,.go{width:100%}.field{gap:5px;padding-left:9px}.field svg{display:none}main{padding-top:32px}h1{font-size:11vw}p{font-size:15px}footer{flex-wrap:wrap}}
+.formats{display:flex;gap:6px;padding:5px;background:#f0eee9;border-radius:13px;margin-bottom:20px}
+.formats button{flex:1;padding:13px 0;border-radius:10px;font-size:clamp(13px,3.6vw,16px)}
+.formats [aria-pressed=true]{color:white;background:#1b2028}
+@media(max-width:560px){h1{font-size:10vw;text-wrap:balance}}
+#publish{display:block;width:100%;background:#1b2028;color:white;padding:16px;border-radius:12px;margin-top:16px}
+#publish[hidden],#note[hidden]{display:none}#publish:disabled{opacity:.6}
+#note{font-size:13px;line-height:1.5;margin-top:10px;color:#555}
+#links{max-width:684px;margin:32px auto 0;text-align:left}
+.share{background:white;border:2px solid;border-radius:16px;padding:17px;margin:12px 0;overflow-wrap:anywhere}
+.share a,.share button{font-size:14px;padding:10px;margin:0}
+.share .actions{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:12px}
+.share a{flex:none}.share .stop{color:#a22}
+.share input{width:100%;background:#f3f2ed;padding:10px;border-radius:8px;margin-top:10px;font-size:14px}
+.share small{margin-top:6px}
+</style>
+<header><b><svg width="38" height="34" viewBox="0 0 40 34"><rect x="2" y="3" width="36" height="28" rx="9" fill="#ff5441" stroke="#1b2028" stroke-width="2.5"/><path d="M16 10L27 17 16 24Z" fill="white"/></svg>ClipGo</b><button onclick="document.querySelector('dialog').showModal()">Mode d’emploi ↗</button></header>
+<main hidden>
+<svg width="155" height="101" viewBox="0 0 155 101" stroke="#1b2028" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round">
+<g transform="rotate(-9 76 53)"><rect x="37" y="21" width="85" height="64" rx="16" fill="#1b2028"/><rect x="33" y="16" width="85" height="64" rx="16" fill="#ff5744"/><path d="M66 33L91 48 66 63Z" fill="white"/></g>
+<circle cx="112" cy="70" r="25" fill="#ffcf47"/><path d="M112 57V79M102 70L112 80 122 70M12 43L21 47M18 24L26 34M9 63L20 60" fill="none"/><path d="M135 8Q135 22 148 22Q135 23 135 36Q133 22 122 22Q135 21 135 8Z" fill="#ffcf47"/></svg>
+<h1>Vidéo <em>ou audio ?</em></h1>
+<p>Colle un lien YouTube, TikTok ou Vidmoly pour télécharger ou partager la vidéo.</p>
+<form>
+<div class="formats" role="group" aria-label="Format du téléchargement">
+<button type="button" aria-pressed="true" data-format="mp4">▶ Vidéo MP4</button>
+<button type="button" aria-pressed="false" data-format="mp3">♫ Audio MP3</button>
+</div><label for="link">Lien YouTube, TikTok ou Vidmoly</label><div class="field"><svg width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"><path d="M10 8L14 4A4.24 4.24 0 0 1 20 10L16 14M8 10L4 14A4.24 4.24 0 0 0 10 20L14 16M8 16L16 8"/></svg><input required id="link" type="url" placeholder="https://vm.tiktok.com/…" autocomplete="off"><button id="paste" type="button">Coller</button></div>
+<div class="row"><select aria-label="Qualité maximale"><option value="1080">1080p max.</option><option selected value="720">720p max.</option><option value="360">360p max.</option></select><button class="go">Préparer le MP4 ↓</button></div>
+<button id="publish" type="submit">▶ Publier un lien de lecture</button>
+<div id="note">Toute personne ayant le lien pourra regarder la vidéo pendant 1 h. Publie uniquement les vidéos que tu as le droit de partager.</div>
+<output aria-live="polite"></output><a hidden download>Télécharger le MP4 ↓</a></form><section id="links" aria-live="polite"></section>
+<small>Utilise ClipGo uniquement pour les vidéos que tu as le droit de télécharger.</small></main>
+<footer><strong>ClipGo</strong><span>ClipGo VPS · Fichiers disponibles pendant 1 h</span></footer>
+<dialog><h2>Comment ça marche ?</h2>Sur Vidmoly, copie le lien de la vidéo ou du lecteur intégré (embed). Sur TikTok ou YouTube, choisis <strong>Partager → Copier le lien</strong>. Colle uniquement le lien ici et choisis MP4 pour la vidéo ou MP3 pour le son. Pour le MP3, un débit plus élevé augmente la taille du fichier sans améliorer la source. ClipGo prend la meilleure résolution disponible sous la limite choisie. Le VPS adapte les vidéos incompatibles au format H.264.<br><br>Pour regarder sans enregistrer de fichier, choisis MP4 puis Publier. Dès que le lien est prêt, clique sur Regarder ou partage le lien. Le VPS doit rester allumé.<br><br>Le serveur accepte au maximum 1 heure par vidéo et 500 Mo par piste. Garde cette page ouverte pendant la préparation. Quand le fichier est prêt, appuie sur Télécharger. Le navigateur l’enregistre sur ton appareil.<br><br><button class="go" onclick="this.closest('dialog').close()">Compris</button></dialog>
+<section id="gate" style="max-width:680px;padding:48px 22px;margin:auto;text-align:center">
+<h2>ClipGo · Accès privé</h2><p id="msg">Ouvre le lien complet affiché par la commande <strong>clipgo-lien</strong> sur ton VPS. Garde le code après le signe #.</p>
+</section>
+<script>
+const parts=location.hash.match(/^#(v|app)=([a-z0-9-]{1,63})[.]([a-f0-9]{48})$/)
+const gate=document.getElementById('gate')
+window.addEventListener('hashchange',()=>location.reload())
+if(parts&&window.top===window.self){
+ const origin='https://'+parts[2]+'.trycloudflare.com/'
+ if(parts[1]==='v'){
+  gate.innerHTML='<video style="display:block;background:black;width:100%;max-height:75vh;border-radius:16px" playsinline controls preload="metadata"></video><p>Lecture partagée · Lien temporaire</p>'
+  gate.style.maxWidth='1050px'
+  document.querySelector('header button').hidden=true
+  const video=gate.querySelector('video')
+  video.onerror=()=>gate.querySelector('p').textContent='Vidéo indisponible. Actualise la page ou demande un nouveau lien.'
+  video.src=origin+'v/'+parts[3]+'/video.mp4'
+ }else{
+ const api=origin+parts[3]+'/'
+ const call=(path,opt={})=>fetch(api+path,{...opt,redirect:'error',credentials:'omit',cache:'no-store'})
+ const message=document.getElementById('msg')
+ message.textContent='Connexion à ton VPS…'
+ call('links').then(async r=>{
+  if(!r.ok)throw Error()
+  const data=await r.json()
+  if(!Array.isArray(data.links))throw Error()
+  gate.hidden=true
+  document.querySelector('main').hidden=false
+  showLinks(data.links)
+ }).catch(()=>message.textContent='Connexion impossible. Vérifie le lien privé avec clipgo-lien sur ton VPS. Le tunnel peut avoir changé.')
+
+const $=s=>document.querySelector(s),out=$('output'),file=$('a[download]'),input=$('input'),go=$('.go')
+let format='mp4',readyKey=null
+const publish=$('#publish'),links=$('#links')
+function showLinks(list){
+ links.replaceChildren()
+ if(list.length){
+  const h=document.createElement('h2');h.textContent='Liens de lecture';links.append(h)
+ }
+ for(const item of list){
+  const parsed=item.url.match(/^https:\/\/([a-z0-9-]+)\.trycloudflare\.com\/v\/([a-f0-9]{48})\/$/)
+  if(!parsed)continue
+  item.url=location.origin+location.pathname+'#v='+parsed[1]+'.'+parsed[2]
+  const card=document.createElement('div');card.className='share'
+  card.innerHTML='<strong></strong><small></small><input aria-label="Lien de lecture" readonly><div class="actions"><a target="_blank" rel="noopener noreferrer">▶ Regarder</a><button>Copier le lien</button><button class="stop">Désactiver</button></div>'
+  card.querySelector('strong').textContent=item.title
+  const expiry=new Date(item.expires*1000)
+  card.querySelector('small').textContent='Accessible jusqu’à '+expiry.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})
+  const field=card.querySelector('input');field.value=item.url;field.onclick=()=>field.select()
+  card.querySelector('a').href=item.url
+  card.querySelector('button').onclick=async function(){
+    try{await navigator.clipboard.writeText(item.url);this.textContent='Copié !'}
+    catch{field.select();this.textContent='Sélectionné · Copier'}
+  }
+  card.querySelector('.stop').onclick=async function(){
+    this.disabled=true
+    try{await changeLink('revoke',item.key);out.value='Lien désactivé.'}
+    catch(err){this.disabled=false;out.value=err.message}
+  }
+  links.append(card)
+ }
+}
+async function changeLink(action,key){
+ const r=await call(action+'/'+key,{method:'POST',headers:{'Content-Type':'application/json'},body:'{}'})
+ const result=await r.json()
+ if(!r.ok){if(r.status===404){readyKey=null;file.hidden=true}throw Error(result.error||'Publication impossible.')}
+ showLinks(result.links)
+}
+async function refreshLinks(){
+ try{const r=await call('links');if(r.ok)showLinks((await r.json()).links)}catch{}
+}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshLinks()})
+async function shareReady(){
+ out.value='Création du lien de lecture…'
+ await changeLink('publish',readyKey)
+ out.value='Lien prêt. Le lecteur peut prendre quelques secondes à s’ouvrir.'
+ links.scrollIntoView({block:'nearest'})
+}
+const quality=$('select'),modes=document.querySelectorAll('[data-format]')
+const videoOptions=quality.innerHTML
+const audioOptions='<option value="320">320 kb/s</option><option selected value="192">192 kb/s</option><option value="128">128 kb/s</option>'
+for(const btn of modes) btn.onclick=()=>{
+ if(format===btn.dataset.format)return
+ format=btn.dataset.format
+ publish.hidden=$('#note').hidden=format!=='mp4'
+ for(const opt of modes)opt.setAttribute('aria-pressed',String(opt===btn))
+ quality.innerHTML=format==='mp3'?audioOptions:videoOptions
+ quality.setAttribute('aria-label',format==='mp3'?'Débit audio':'Qualité maximale')
+ go.textContent='Préparer le '+format.toUpperCase()+' ↓'
+ file.textContent='Télécharger le '+format.toUpperCase()+' ↓'
+ input.oninput()
+}
+$('#paste').onclick=async()=>{try{input.value=await navigator.clipboard.readText();input.dispatchEvent(new Event('input'))}catch{input.focus();out.value='Colle le lien directement dans le champ avec un appui long ou Ctrl + V.'}}
+input.oninput=$('select').onchange=()=>{out.value='';file.hidden=true;readyKey=null}
+$('form').onsubmit=async e=>{
+e.preventDefault();const sharing=e.submitter===publish&&format==='mp4'
+const body=JSON.stringify({link:input.value,format,height:$('select').value})
+const busy=v=>document.querySelectorAll('form button,form input,form select').forEach(x=>x.disabled=v)
+busy(true)
+try{
+if(sharing&&readyKey){await shareReady();return}
+readyKey=null;file.hidden=true;out.value='Vérification du lien…'
+const r=await call('start',{method:'POST',headers:{'Content-Type':'application/json'},body}),job=await r.json()
+if(!r.ok){out.value=job.error||'Recommence avec un autre lien.';return}
+while(true){
+await new Promise(resolve=>setTimeout(resolve,1000))
+const s=await call('status/'+job.key)
+if(!s.ok)throw Error()
+const data=await s.json();out.value=data.info
+if(data.state==='ready'){file.href=api+'file/'+job.key;file.hidden=false;readyKey=job.key;if(sharing)await shareReady();break}
+if(data.state==='error')break
+}
+}catch(err){out.value=err.message&&!(err instanceof TypeError)?err.message:'Connexion au serveur perdue. Vérifie le tunnel Cloudflare avec clipgo-lien.'}finally{busy(false)}
+}
+}}
+</script></html>

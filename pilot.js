@@ -12,7 +12,15 @@ function permitted(host,goal){
 }
 async function prepare(text,p,signal){
  let plan
- {
+ const normalized=text.trim().replace(/\s+/g,' ').replace(/[.!]$/,'')
+ if(/^(?:cherche|recherche|trouve) roblox sur google (?:et|puis) ouvre (?:son site officiel|roblox\.com)$/i.test(normalized)){
+ plan=parse('ouvre google.com\ntape Roblox\nclique sur roblox.com')
+ }else if(/^(?:va[s]? sur|ouvre) (?:https:\/\/)?[\w.-]+\.[a-z]{2,}$/i.test(normalized)){
+ plan=parse(normalized)
+ }else if(/[\n]| puis /i.test(text)&&!/^(?:cherche|recherche) /i.test(text)){
+ try{plan=parse(text)}catch{}
+ }
+ if(!plan){
  const observation=await p.evaluate(()=>({
  site:location.hostname,
  recherche:!!document.querySelector('input[name=q],textarea[name=q],input[type=search]'),
@@ -56,6 +64,11 @@ async function pointer(handle,signal){
  signal.throwIfAborted()
 }
 async function interact(p,[op,a],signal,auto){
+ if(op==='saisie'||op==='domaine'){
+ const selector=op==='saisie'?'input[name=q],textarea[name=q],input[type=search],input[role=searchbox],input[name=search],form[role=search] input':'a[href]'
+ await p.locator(selector).first().waitFor({state:'attached',timeout:4000}).catch(()=>{})
+ signal.throwIfAborted()
+ }
  const el=await p.evaluateHandle(([op,a,auto])=>{
  const visible=n=>n.getClientRects().length&&getComputedStyle(n).visibility==='visible'&&!n.disabled
  if(op==='saisie'||op==='valide'){

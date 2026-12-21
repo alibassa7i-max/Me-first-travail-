@@ -53,10 +53,13 @@ $('zoom').onclick=()=>{$('zoom').textContent=$('zoomed').classList.toggle('large
 refresh()
 function direct(cmd,data){return api(cmd,data).catch(e=>log(e.message))}
 function point(e,cmd){
- if(!image.naturalWidth)return
+ if(!image.complete&&!image.naturalWidth&&!image.src)return
  const r=image.getBoundingClientRect(),scale=Math.min(r.width/1920,r.height/1080)
  const x=Math.floor((e.clientX-r.left-r.width/2)/scale+960),y=Math.floor((e.clientY-r.top-r.height/2)/scale+540)
- if(x>=0&&x<1920&&y>=0&&y<1080)direct(cmd,{x,y})
+ if(x>=0&&x<1920&&y>=0&&y<1080){
+ if(cmd==='click')log('Clic en cours…')
+ direct(cmd,{x,y}).then(s=>{if(s&&cmd==='click')log('Clic envoyé au bureau.')})
+ }
 }
 let moving=false
 image.onclick=e=>point(e,'click')
@@ -70,12 +73,12 @@ $('down').onclick=()=>direct('wheel',{y:1})
 document.querySelectorAll('[data-key]').forEach(b=>b.onclick=()=>direct('key',{key:b.dataset.key}))
 $('type').onclick=async()=>{if(await direct('type',{text:$('typing').value}))$('typing').value=''}
 $('stop').onclick=()=>direct('stop').then(s=>s&&log(s))
-const modes=['auto','run','plan','chat']
+const modes=['test','auto','run','plan','chat']
 for(const mode of modes)$(mode).onclick=async()=>{
  const text=$('cmd').value.trim()
- if(!text)return log('Écris une demande.')
+ if(!text&&mode!=='test')return log('Écris une demande.')
  const busy=b=>[...modes,'cmd'].forEach(id=>$(id).disabled=b)
- busy(true);log(mode==='run'?'En cours…':'Réflexion locale…')
+ busy(true);$('log').scrollIntoView({block:'nearest'});log(mode==='test'?'Test du pointeur et du navigateur…':mode==='run'?'En cours…':'Réflexion locale…')
  const timer=setInterval(async()=>{
  if(!['run','auto'].includes(mode))return
  try{const r=await fetch('/status',{headers:{Authorization:'Bearer '+token}});const msg=await r.text();if(msg&&$('auto').disabled)log(msg)}catch{}
@@ -83,5 +86,5 @@ for(const mode of modes)$(mode).onclick=async()=>{
  try{
  const result=await api(mode,{text})
  if(mode==='plan'){$('cmd').value=result;log('Plan prêt. Vérifie les actions, puis clique sur Exécuter.')}else log(result)
- }catch(e){log(e.message)}finally{clearInterval(timer);busy(false)}
+ }catch(e){log('Arrêt · '+e.message);$('log').scrollIntoView({block:'nearest'})}finally{clearInterval(timer);busy(false)}
 }

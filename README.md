@@ -42,3 +42,9 @@ La même commande met à jour le service. Le bureau redémarre et les onglets te
 Avec « Piloter avec l’IA », écris par exemple « Cherche Roblox sur Google et ouvre son site officiel ». Le modèle local reçoit un aperçu textuel de la page de départ et propose des actions. Sora exécute les étapes acceptées en vérifiant les éléments du navigateur à chaque interaction. Les résultats dépendent du modèle et du site. Les commandes visent Chrome uniquement. Tu gardes le contrôle manuel du bureau virtuel. Interviens toi-même pour les demandes de consentement, les CAPTCHA ou les connexions. Pour une tâche sensible, utilise le contrôle manuel. Si une action te surprend, arrête la séquence.
 
 Le bureau est rendu en 1920 × 1080 avec agrandissement de Chrome. Le flux vise jusqu’à 12 images par seconde. Touche HD pour passer en mode Éco sur une connexion lente, ou Zoom 1:1 pour inspecter le texte à taille réelle. Si le curseur tarde à suivre, vérifie la charge CPU du VPS et la connexion SSH.
+
+## Correctif 5.1
+
+Utilise `bash sora.sh --nouvelle-cle` pour remplacer la clé si elle a été communiquée. Cette option invalide l’ancien lien. L’installation redémarre le navigateur et teste la saisie, le mouvement et le clic sur une page locale temporaire. Le test vérifie aussi la présence de Qwen dans la liste des modèles. Il ne garantit pas que le modèle interprète chaque phrase correctement.
+
+Le bouton « Tester le bureau » permet de relancer ce test. Les commandes explicites reconnues et l’exemple Roblox suivent un parcours prédéfini. Les autres formulations utilisent le modèle. Le journal système indique les types d’actions et leur progression sans y inscrire la demande.

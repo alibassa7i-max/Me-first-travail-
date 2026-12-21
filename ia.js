@@ -22,9 +22,11 @@ function readPlan(raw){
  let lines
  try{lines=JSON.parse(raw).commandes}catch{}
  if(!Array.isArray(lines)||!lines.length||lines.length>12)throw Error('Aucun plan valide. Reformule ta demande en précisant le site.')
+ lines=lines.map(s=>typeof s==='string'?s.trim().replace(/^\d+[.)]\s*/,'').replace(/^(ouvre|clique sur) ["']((?:https:\/\/)?[\w.-]+\.[a-z]{2,}\/?)["']\.?$/i,'$1 $2').replace(/^tape ["“](.+?)["”] dans la barre de recherche$/i,'tape $1').replace(/^(ouvre|clique sur) (\S+?)\.$/i,'$1 $2'):s)
  for(const line of lines){
  if(typeof line!=='string'||line.length>350||/[\x00-\x1f\u202a-\u202e\u2066-\u2069]/u.test(line))throw Error('Commande invalide.')
- const result=parse(line)
+ let result
+ try{result=parse(line)}catch{throw Error('Instruction IA '+(lines.indexOf(line)+1)+' non reconnue. Utilise « Commandes » avec une instruction par ligne.')}
  if(result.length!==1||result[0][0]==='écris')throw Error('Action non prise en charge.')
  }
  return lines.join('\n')

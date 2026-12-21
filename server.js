@@ -44,6 +44,7 @@ async function execute(text,signal,auto=false){
  for(const [index,item] of list.entries()){
  signal.throwIfAborted()
  const [op,a]=item
+ console.log('[Sora] étape',index+1,'/',list.length,op)
  progress=(index+1)+' / '+list.length+' · '+({open:'Ouverture du site',saisie:'Saisie dans la recherche',valide:'Lancement de la recherche',domaine:'Ouverture de '+a,clique:'Clic sur '+a,wait:'Pause'}[op]||op)
  if(auto&&op==='wait'&&a>10)throw Error('Pause trop longue.')
  if(op==='wait'){await sleep(a*1000,null,{signal});continue}
@@ -57,6 +58,7 @@ async function execute(text,signal,auto=false){
  if(!p.url().startsWith('https://'))throw Error('Commence par ouvrir un site HTTPS.')
  if(['clique','écris','saisie','valide','domaine'].includes(op)&&(/(^|\.)(linkvertise\.(com|net)|espadahub\.win)$/i.test(new URL(p.url()).hostname)||/captcha|skip ad|ignorer (la |l.)?pub/i.test(a)))throw Error('Étape manuelle dans le bureau.')
  if(auto&&await p.locator('iframe[src*="recaptcha"][title*="challenge"],iframe[src*="hcaptcha"],input[type="password"]').first().isVisible())throw Error('Vérification ou connexion manuelle requise.')
+ if(op==='saisie'&&/^(www\.)?google\.com$/.test(new URL(p.url()).hostname))await p.locator('textarea[name=q],input[name=q]').first().waitFor({state:'visible',timeout:5000}).catch(()=>{})
  const result=['saisie','valide','clique','domaine'].includes(op)?await interact(p,item,signal,auto):await p.evaluate(action,item)
  if(result?.error)throw Error(result.error)
  if(result?.launch){
@@ -103,11 +105,21 @@ async function handle(req,res){
  if(cmd==='type'&&typeof text==='string'&&text.length<=500&&!/[\x00-\x1f]/.test(text)){
  await run('xdotool',['type','--delay','5','--',text]);return send('OK')
  }
- if(!['plan','chat','run','auto'].includes(cmd)||typeof text!=='string')return send('Commande incorrecte',undefined,400)
+ if(!['test','plan','chat','run','auto'].includes(cmd)||typeof text!=='string')return send('Commande incorrecte',undefined,400)
  if(job)return send('Une tâche est déjà en cours.',undefined,409)
  const task=job=new AbortController(),timer=setTimeout(()=>task.abort(),240000)
- try{send(await (['run','auto'].includes(cmd)?execute(text,task.signal,cmd==='auto'):ia(text,cmd==='plan',task.signal)))}
- catch(e){send(task.signal.aborted?'Tâche interrompue.':e.message.slice(0,500),undefined,422)}
+ console.log('[Sora] début',cmd)
+ try{
+ if(cmd==='test'){
+ const report=await require('./diagnostic')(context,task.signal)
+ console.log('[Sora]',report)
+ return send(report)
+ }
+ send(await (['run','auto'].includes(cmd)?execute(text,task.signal,cmd==='auto'):ia(text,cmd==='plan',task.signal)))}
+ catch(e){
+ const label=task.signal.aborted?'arrêt':e.name==='TimeoutError'?'délai dépassé':/plan|Commande|Instruction|IA locale/.test(e.message)?'plan IA':'action bloquée'
+ console.warn('[Sora]',cmd,label,e.name)
+ send(task.signal.aborted?'Tâche interrompue.':e.message.slice(0,500),undefined,422)}
  finally{clearTimeout(timer);job=null;progress=''}
 }
 async function serve(ctx){

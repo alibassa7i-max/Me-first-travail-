@@ -1,0 +1,26 @@
+<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sora • Bureau Ubuntu</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1800px;padding:clamp(12px,2vw,32px);font:15px/1.45 system-ui;color:#edf4fa;background:#0c121b}header,nav,footer{display:flex;align-items:center;gap:9px;flex-wrap:wrap}header{justify-content:space-between;margin-bottom:20px}strong{letter-spacing:4px;font-size:22px}small{color:#99afc2;letter-spacing:0;font-weight:500;font-size:13px}#state{color:#72ead2;font-size:13px}main{display:grid;grid-template-columns:minmax(0,1fr) minmax(310px,29%);gap:18px}aside,section,dialog{min-width:0;padding:16px;background:#151f2c;border-radius:19px;border:1px solid #273648;color:inherit}section{align-self:start}img{display:block;width:100%;aspect-ratio:16/9;background:#060c16;border-radius:9px;cursor:crosshair}img:fullscreen{object-fit:contain;border-radius:0}nav,footer{margin-top:10px}button,input,textarea{border:1px solid #344458;color:inherit;border-radius:10px;font:inherit;padding:11px;background:#0e1723;min-width:0}button{cursor:pointer;flex:auto;font-size:14px;font-weight:600;background:#223347}button:hover{filter:brightness(1.22)}button:disabled{opacity:.5}input{flex:1;width:95px}textarea{display:block;width:100%;resize:vertical;margin-top:12px;line-height:1.5}#run,#login{background:#7ce9cd;color:#0e2827}#plan{background:#c2bcff;color:#201f37}#stop{color:#ffa6a7}pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:270px;overflow:auto;color:#abded4;font:14px/1.5 system-ui}h2{font-size:16px;margin:0}details{margin-top:15px;color:#b0c4d7}summary{cursor:pointer}dialog{max-width:90vw}dialog::backdrop{background:#060c16db}dialog input{width:100%;margin:14px 0}dialog button{width:100%}p{font-size:14px;color:#b9c9d9} @media(max-width:880px){footer input{flex:1 0 100%}main{grid-template-columns:1fr;gap:12px}section,aside{padding:11px}button,input{padding:9px}header{margin-bottom:12px}nav{gap:6px}}
+</style>
+<header><strong>SORA <small>/ Bureau Ubuntu</small></strong><span id="state">Connexion privée</span></header>
+<main><section>
+<img id="desktop" alt="Bureau distant" draggable="false">
+<nav><button id="full">Agrandir</button><button data-key="alt+Left">Retour</button><button id="up">↑</button><button id="down">↓</button><button data-key="Escape">Échap</button></nav>
+<footer><input id="typing" placeholder="Texte dans le champ actif" autocomplete="off"><button id="type">Saisir</button><button data-key="BackSpace">⌫</button><button data-key="Return">Entrée</button></footer>
+</section><aside><h2>Commandes en français</h2>
+<textarea id="cmd" rows="5" spellcheck="false">Va sur google.com
+Tape Roblox
+Clique sur Roblox.com</textarea>
+<nav><button id="run">Exécuter</button><button id="stop">Arrêter</button></nav>
+<nav><button id="plan">Préparer avec l’IA</button><button id="chat">Question</button></nav>
+<p>Pour une phrase libre, prépare un plan avec Qwen. Vérifie les commandes avant de les exécuter.</p>
+<pre id="log" aria-live="polite">Prêt à recevoir tes commandes.</pre>
+<details><summary>Exemples et aide</summary><pre>ouvre wikipedia.org
+descends de 300 pixels
+donne le titre
+clique sur "Contact"
+donne le lien</pre>Touche l’écran pour cliquer. Pour écrire, clique dans un champ puis utilise « Saisir ». Les CAPTCHA restent manuels. La session du navigateur est temporaire.</details>
+</aside></main>
+<dialog id="auth"><form><h2>Accès au bureau</h2><input type="password" id="password" required placeholder="Clé privée du VPS"><button id="login">Connexion</button></form></dialog>
+<script src="/ui.js"></script></html>

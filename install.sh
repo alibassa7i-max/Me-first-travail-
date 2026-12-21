@@ -1,0 +1,271 @@
+#!/bin/bash
+set -euo pipefail
+if (( EUID != 0 )); then exec sudo bash "$0"; fi
+source /etc/os-release
+if [[ "$ID" != ubuntu || "$(uname -m)" != x86_64 || ! -d /run/systemd/system ]] || ! dpkg --compare-versions "$VERSION_ID" ge 24.04; then
+ echo "Ubuntu 24.04 ou plus récent, x86_64 avec systemd requis."; exit 1
+fi
+app=/opt/sora-bureau
+if [[ -e "$app" && ! -f "$app/.sora-version" ]];then echo "Dossier $app déjà occupé.";exit 1;fi
+if [[ ! -f "$app/.sora-version" ]];then
+ for u in sora-bureau sora-modele;do
+ if id "$u" >/dev/null 2>&1 || [[ -e /var/lib/$u ]]; then echo "Compte ou dossier $u déjà utilisé.";exit 1;fi
+ done
+fi
+tmp=$(mktemp -d)
+trap 'rm -rf "$tmp"' EXIT
+chmod 755 "$tmp"
+export DEBIAN_FRONTEND=noninteractive
+apt-get update
+deps=(ca-certificates curl openssl xvfb xauth xdotool openbox ffmpeg fonts-liberation fonts-noto-color-emoji zstd dbus-x11)
+if ! command -v node >/dev/null || ! command -v npm >/dev/null;then deps+=(nodejs npm);fi
+apt-get install -y --no-install-recommends "${deps[@]}"
+if ! command -v google-chrome-stable >/dev/null;then
+ curl --retry 3 -fsSL https://dl.google.com/linux/direct/google-chrome-stable_current_amd64.deb -o "$tmp/chrome.deb"
+ apt-get install -y "$tmp/chrome.deb"
+fi
+node -e 'if(+process.versions.node.split(".")[0]<18)throw Error("Node.js 18+ requis")'
+mkdir "$tmp/files"
+base64 -d <<'SORA_FILES' | tar -xz -C "$tmp/files"
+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
+SORA_FILES
+(cd "$tmp/files"; npm ci --ignore-scripts --no-audit --no-fund)
+install -d -m755 "$app"
+echo 4 > "$app/.sora-version"
+for u in sora-bureau sora-modele;do
+ if ! id "$u" >/dev/null 2>&1;then useradd --system --create-home --user-group --home-dir "/var/lib/$u" --shell /usr/sbin/nologin "$u";fi
+ chmod 700 "/var/lib/$u"
+done
+cp -a "$tmp/files/." "$app/"
+if [[ ! -e /etc/sora-bureau.key ]];then
+ (umask 077; openssl rand -hex 32 >/etc/sora-bureau.key)
+fi
+chown root:sora-bureau /etc/sora-bureau.key
+chmod 640 /etc/sora-bureau.key
+cat >/etc/systemd/system/sora-bureau.service <<'UNIT'
+[Unit]
+Description=Sora - Bureau Chrome
+After=network.target
+[Service]
+User=sora-bureau
+WorkingDirectory=/opt/sora-bureau
+Environment=HOME=/var/lib/sora-bureau
+ExecStart=/usr/bin/xvfb-run -a -s "-screen 0 1280x720x24 -nolisten tcp" /bin/bash /opt/sora-bureau/start.sh
+Restart=always
+RestartSec=5
+PrivateTmp=true
+UMask=0077
+[Install]
+WantedBy=multi-user.target
+UNIT
+cat >/etc/systemd/system/sora-modele.service <<'UNIT'
+[Unit]
+Description=Sora - Qwen local
+After=network-online.target
+Wants=network-online.target
+[Service]
+User=sora-modele
+Environment=HOME=/var/lib/sora-modele
+Environment=OLLAMA_HOST=127.0.0.1:11439
+Environment=OLLAMA_NO_CLOUD=1
+Environment=OLLAMA_NUM_PARALLEL=1
+ExecStart=/bin/bash /opt/sora-bureau/modele.sh
+Restart=on-failure
+RestartSec=120
+PrivateTmp=true
+NoNewPrivileges=true
+UMask=0077
+[Install]
+WantedBy=multi-user.target
+UNIT
+systemctl daemon-reload
+systemctl enable sora-bureau sora-modele
+systemctl restart sora-bureau
+systemctl start sora-modele
+for n in {1..60};do
+ if curl --max-time 2 -fsS http://127.0.0.1:8765/ 2>/dev/null | grep -q 'Bureau Ubuntu';then
+ echo 'Bureau prêt. Le moteur IA se télécharge en arrière-plan.'
+ echo 'Dans Termius, redirection locale 127.0.0.1:8765 vers 127.0.0.1:8765 sur ce VPS.'
+ echo 'Lien privé à ouvrir sur ton téléphone. Ne le partage pas.'
+ echo "http://127.0.0.1:8765/#$(cat /etc/sora-bureau.key)"
+ exit 0
+ fi
+ sleep 1
+done
+journalctl -u sora-bureau --no-pager -n 30
+exit 1

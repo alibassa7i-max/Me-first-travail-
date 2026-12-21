@@ -1,0 +1,24 @@
+SORA FR 2.0 • Chrome sur ordinateur, version 116 et suivantes
+
+Extrais le ZIP et garde le dossier. Dans chrome://extensions, active le mode développeur, puis choisis « Charger l’extension non empaquetée ». Sélectionne le dossier qui contient manifest.json. Si Sora 1 est installé, désactive cette ancienne version. Clique sur la pièce de puzzle puis sur Sora.
+
+Le panneau contient déjà cet exemple. Clique sur Exécuter.
+vas sur google.com
+tape dans la barre de recherche Roblox
+clique sur Roblox.com
+
+Autorise l’accès à www.google.com si Chrome le demande. Si une fenêtre de consentement apparaît, traite-la directement sur Google puis relance les commandes. Sora reconnaît les commandes écrites, une par ligne ou séparées par « puis ». Il ne comprend pas les phrases libres et ne prend pas de commandes vocales.
+
+« tape Roblox » seul remplit le champ. Remplace le texte précédent dans le panneau pour donner une nouvelle instruction. « appuie sur Entrée » lance la recherche sur Google. Quand la ligne suivante demande un domaine, Sora lance la recherche automatiquement après la saisie. Il ouvre dans le même onglet un lien HTTPS visible correspondant au domaine exact ou à sa version www. S’il n’en trouve aucun dans les résultats, il s’arrête.
+
+Sur Google.com ces étapes ne demandent pas de confirmation supplémentaire. Les autres clics et saisies demandent confirmation. Vérifie tes commandes avant de les exécuter. Ne saisis pas de secrets. Les recherches sont transmises à Google. Aucun serveur Sora ni IA. Pour retirer une autorisation, ouvre les détails de l’extension dans Chrome.
+
+Autres exemples
+ouvre example.org
+donne le titre
+trouve "Example"
+descends de 400 pixels
+va en haut
+donne le lien
+
+Utilise le menu des commandes pour plus d’exemples. Garde le panneau et l’onglet actifs. Arrêter interrompt les prochaines instructions. Certaines pages dynamiques, fenêtres, redirections et cadres ne sont pas compatibles. Les vérifications et validations publicitaires restent manuelles.

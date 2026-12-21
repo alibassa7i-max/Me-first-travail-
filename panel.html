@@ -1,13 +1,13 @@
 <!doctype html><html lang="fr"><meta charset="utf-8"><title>Sora FR</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#101422;color:#f5f7ff;font:15px/1.5 system-ui;padding:18px}header,.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}header{justify-content:space-between}b{letter-spacing:4px;font-size:20px}span{color:#63e8c4;font-size:12px}p,summary{color:#bec9e2}textarea,button{border-radius:12px;font:inherit;border:0;color:inherit;background:#29314b;padding:10px;cursor:pointer}textarea{width:100%;padding:14px;resize:vertical;cursor:text;background:#1a2135;border:1px solid #404969;margin:8px 0}button{flex:auto;font-weight:600;font-size:14px}#run{background:#76efd0;color:#122637}#stop{color:#ffadb2}button:disabled{opacity:.4}summary{cursor:pointer}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.6 monospace;color:#97efd8}details{margin-top:18px}#ask{margin:10px 0;width:100%;overflow-wrap:anywhere}h2{font-size:16px;margin-top:24px}
-</style>
-<header><b>SORA</b><span>● LOCAL · SANS IA</span></header>
-<p>Une commande par ligne. Utilise « puis » pour enchaîner deux actions.</p>
-<label for="cmd">Mes commandes</label>
-<textarea spellcheck="false" rows="7" id="cmd">vas sur google.com
-tape dans la barre de recherche Roblox
-clique sur Roblox.com</textarea>
+#ia{background:#b9a7ff;color:#201830}#verify{flex:0;padding:6px 10px}#status{flex:1}.row{margin:10px 0}pre{max-height:320px;overflow:auto}textarea{min-height:100px}label{font-weight:600}p{font-size:14px}</style>
+<header><b>SORA</b><span>IA locale · V3</span></header>
+<div class="row"><span id="status">Qwen · À vérifier</span><button id="verify">Vérifier</button></div>
+<label for="cmd">Ta demande ou tes commandes</label>
+<textarea spellcheck="false" rows="5" id="cmd">Cherche Roblox sur Google et ouvre son site officiel.</textarea>
+<div class="row"><button id="ia">Préparer avec l’IA</button><button id="chat">Poser une question</button></div>
+<p>Vérifie le plan avant de l’exécuter. Les commandes simples peuvent être exécutées directement.</p>
 <div class="row"><button id="run">Exécuter</button><button id="stop" disabled>Arrêter</button><button id="clear">Effacer</button></div>
 <button id="ask" hidden></button>
 <details><summary>Commandes disponibles</summary><pre>va sur google.com
@@ -29,4 +29,4 @@ clique sur "Contact"
 actualise
 retour</pre>Sur Google, la recherche et l’ouverture d’un domaine sont automatiques. Les autres clics et saisies demandent confirmation. Ne saisis aucun secret. Les libellés doivent correspondre au texte de la page.</details>
 <h2>Journal de session</h2><pre id="log" aria-live="polite">Prêt.</pre>
-<script src="parse.js"></script><script src="panel.js"></script></html>
+<script src="parse.js"></script><script src="panel.js"></script><script src="ia.js"></script></html>

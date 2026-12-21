@@ -82,7 +82,7 @@ el('stop').onclick=()=>{stopped=true;cancel?.()}
 el('clear').onclick=()=>{el('cmd').value='';el('log').textContent=''}
 el('run').onclick=async()=>{
  stopped=false;el('log').textContent=''
- el('clear').disabled=el('run').disabled=el('cmd').disabled=true;el('stop').disabled=false
+ el('ia').disabled=el('chat').disabled=el('verify').disabled=el('clear').disabled=el('run').disabled=el('cmd').disabled=true;el('stop').disabled=false
  try{
  const list=parse(el('cmd').value)
  for(let j=list.length-1;j>0;j--)if(list[j][0]==='domaine'&&list[j-1][0]==='saisie')list.splice(j,0,['valide'])
@@ -130,5 +130,5 @@ el('run').onclick=async()=>{
  }
  log('Terminé.')
  }catch(e){log('Arrêt · '+e.message)}
- finally{el('clear').disabled=el('run').disabled=el('cmd').disabled=false;el('stop').disabled=true}
+ finally{el('ia').disabled=el('chat').disabled=el('verify').disabled=el('clear').disabled=el('run').disabled=el('cmd').disabled=false;el('stop').disabled=true}
 }

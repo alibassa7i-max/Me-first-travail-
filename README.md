@@ -1,4 +1,4 @@
-# Sora Bureau 4
+# Sora Bureau 5
 
 Bureau virtuel temporaire pour Ubuntu 24.04+ x86_64 avec systemd. Prévoir de la place pour Chrome, les dépendances, Ollama et Qwen. Le modèle de 1,5 milliard de paramètres utilise le processeur si le GPU est indisponible.
 
@@ -21,8 +21,8 @@ ssh -N -L 127.0.0.1:8765:127.0.0.1:8765 utilisateur@serveur
 
 ## Utilisation
 - Touche l’image pour cliquer. Le champ Saisir envoie le texte dans le champ actif. Ne saisis aucun secret.
-- Exécuter lance toutes les commandes écrites, une par ligne ou séparées par « puis ». Arrêter annule les étapes restantes sans annuler une action déjà commencée.
-- Préparer avec l’IA traduit une phrase libre en commandes. Relis-les avant de les lancer. Question ne pilote pas Chrome. Seul ton texte est transmis à Ollama local. Les sites visités et Google reçoivent les requêtes de navigation.
+- Commandes lance toutes les commandes écrites, une par ligne ou séparées par « puis ». Arrêter annule les étapes restantes sans annuler une action déjà commencée.
+- Plan seul traduit une phrase libre en commandes. Relis-les avant de les lancer. Question ne pilote pas Chrome. En mode pilotage, Ollama local reçoit aussi le domaine, la présence d’un champ de recherche et les libellés de dix liens visibles au maximum. Les sites visités et Google reçoivent les requêtes de navigation.
 - Les commandes agissent sur la page visible. Les validations publicitaires et CAPTCHA restent manuels. Les sites peuvent afficher des fenêtres de consentement, changer leurs libellés ou refuser les navigateurs automatisés.
 
 ## Diagnostic
@@ -34,3 +34,11 @@ sudo systemctl restart sora-bureau
 ```
 
 Pour arrêter les deux services et leur démarrage automatique, utilise `sudo systemctl disable --now sora-bureau sora-modele`. Les données des services restent dans /var/lib/sora-bureau et /var/lib/sora-modele.
+
+## Depuis la version 4
+
+La même commande met à jour le service. Le bureau redémarre et les onglets temporaires sont fermés. Le script conserve la clé privée et le modèle installé.
+
+Avec « Piloter avec l’IA », écris par exemple « Cherche Roblox sur Google et ouvre son site officiel ». Le modèle local reçoit un aperçu textuel de la page de départ et propose des actions. Sora exécute les étapes acceptées en vérifiant les éléments du navigateur à chaque interaction. Les résultats dépendent du modèle et du site. Les commandes visent Chrome uniquement. Tu gardes le contrôle manuel du bureau virtuel. Interviens toi-même pour les demandes de consentement, les CAPTCHA ou les connexions. Pour une tâche sensible, utilise le contrôle manuel. Si une action te surprend, arrête la séquence.
+
+Le bureau est rendu en 1920 × 1080 avec agrandissement de Chrome. Le flux vise jusqu’à 12 images par seconde. Touche HD pour passer en mode Éco sur une connexion lente, ou Zoom 1:1 pour inspecter le texte à taille réelle. Si le curseur tarde à suivre, vérifie la charge CPU du VPS et la connexion SSH.
